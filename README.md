@@ -75,4 +75,8 @@ adv_cook list
 
 ## Feedback
 
-Found a bug or have a balance suggestion? Feel free to open an [Issue](https://github.com) on GitHub.
+Found a bug or have a balance suggestion? Feel free to open an [Issue](https://github.com/dar-ksen/df-adventure-cook/issues) on GitHub.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE): you are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the script, provided that the copyright notice and the license text are included in all copies or substantial portions of it. The software is provided "as is", without warranty of any kind.
