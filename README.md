@@ -1,49 +1,78 @@
 # df-adventure-cook (`adv_cook`)
 
-Скрипт для **DFHack** (Dwarf Fortress v50+ / Steam), который добавляет в режим приключений (**Adventure Mode**) полноценную походную кулинарию в духе дварфийских кухонь: готовку сложных блюд, вытопку сала и разделку сырой рыбы.
+A standalone **DFHack** script for **Dwarf Fortress (v50+ / Steam)** that brings proper Fortress-style cooking into **Adventure Mode**: prepare multi-ingredient meals at campfires or kitchens, render raw fat into tallow, and clean raw fish on the go.
 
-## Основные возможности
-* **4 уровня сложности блюд:**
-  * *Campfire Roast* (1 ингредиент)
-  * *Easy Meal* (2 ингредиента)
-  * *Fine Meal* (3 ингредиента)
-  * *Lavish Meal* (4 ингредиента из разных пищевых категорий: мясо/рыба → растения → сыр/яйца → жир)
-* **Переработка сырья в походе:**
-  * Вытопка сала (*Tallow*) из сырого жира.
-  * Разделка сырой рыбы (*Raw Fish*) в пригодную для готовки рыбу.
-* **Честный баланс и интеграция с механиками DF:**
-  * Требует любой режущий инструмент (нож, кинжал, меч, топор) в инвентаре и источник тепла на соседней клетке (разведённый костёр, кухню, печь, плавильню, кузницу или край магматического разлома).
-  * Начисляет опыт в навыки *Cook* и *Fish Cleaning*, а также прокачивает соответствующие атрибуты (ловкость, креативность, аналитику) по ванильным правилам.
-  * Блюда высокого качества (от *Superior* и выше) снимают стресс и вызывают положительные эмоции у персонажа.
-* **Автоматическая упаковка:** готовая еда сама складывается в рюкзак/сумку и объединяется в стаки с одинаковыми блюдами.
+*[Русская версия / Russian README](README_RU.md)*
 
-## Установка
-1. Откройте файл [`adv_cook.lua`](./adv_cook.lua) в этом репозитории и нажмите кнопку **Download raw file** (иконка стрелки вниз в правом верхнем углу окна с кодом).
-2. Поместите скачанный файл `adv_cook.lua` в папку установленной игры по пути:
+## Features
+
+- **4 Meal Complexity Tiers:**
+  - **Campfire Roast** (`single`, 1 ingredient)
+  - **Easy Meal** (`easy`, 2 ingredients)
+  - **Fine Meal** (`fine`, 3 ingredients — requires *Cook* skill level 2+)
+  - **Lavish Meal** (`lavish`, 4 ingredients — requires *Cook* skill level 4+)
+- **Smart Ingredient Variety:** Automatically prioritizes pulling 1 ingredient from each distinct food category (**Meat/Fish/Organs → Plants/Fruits → Cheese/Eggs → Tallow**), then unique species/types, before duplicating items.
+- **Field Processing:**
+  - Render raw fat/glob into **Tallow** (`render`).
+  - Clean **Raw Fish** into cookable fish (`fish`).
+- **Lore-Friendly Mechanics & Balance:**
+  - **Tool & Heat Requirements:** Requires a sharp cutting tool (knife, dagger, sword, axe, etc.) for cooking and fish cleaning, plus a heat source within 1 tile (active campfire, kitchen, smelter, forge, kiln, furnace, or magma below a cliff/ramp edge) for cooking and rendering.
+  - **Vanilla Progression:** Grants experience to **Cook** and **Fish Cleaning** skills and trains linked attributes (*Agility*, *Analytical Ability*, *Creativity*, *Kinesthetic Sense*, *Endurance*) using vanilla work-tick formulas.
+  - **Quality & Stress Relief:** Rolls meal quality based on your *Cook* skill. Meals of *Superior* quality or higher generate positive thoughts (*Satisfaction* / *Pride*) and reduce stress (amplified if your adventurer values *Craftsmanship*).
+- **Auto-Packing & Stacking:** Cooked meals, tallow, and cleaned fish are automatically stored in your **Backpack** (falling back to **Box**, **Bag**, or the ground at your feet) and merged with identical stacks.
+
+## Installation
+
+1. Open `adv_cook.lua` in this repository and click **Download raw file** (top-right icon in the file view).
+2. Place `adv_cook.lua` into your DFHack scripts directory:
    ```text
    Dwarf Fortress/dfhack-config/scripts/adv_cook.lua
    ```
-   *(Все необходимые модули уже вшиты внутрь этого одного файла — никаких дополнительных папок создавать не нужно).*
-3. Запустите игру (если Dwarf Fortress уже запущена, перезапускать её не требуется).
+   *(All helper modules are bundled inside this single file—no extra folders required.)*
+3. Launch Dwarf Fortress (or run the command immediately if the game is already running).
 
-## Как пользоваться
-* **Открыть меню готовки:** вызовите консоль/лаунчер DFHack (`~` или кнопка сверху экрана) и введите:
-  ```text
-  adv_cook
-  ```
-* **Привязать к горячей клавише (рекомендуется):** выполните один раз в консоли DFHack, чтобы открывать меню готовки по нажатию `Alt+C`:
-  ```text
-  keybinding add Alt-C@dungeonmode "adv_cook"
-  ```
-* **Быстрые команды из консоли (CLI):**
-  * `adv_cook auto 3` — приготовить 3 лучших блюда, доступных для вашего уровня навыка.
-  * `adv_cook lavish all` — приготовить максимум роскошных блюд (из 4 ингредиентов).
-  * `adv_cook render all` — вытопить весь сырой жир в сало.
-  * `adv_cook fish all` — разделать всю сырую рыбу.
-  * `adv_cook list` — показать список доступных ингредиентов в сумке и под ногами.
+## Usage
 
-## Скриншоты
+### Interactive GUI
+Open the DFHack console/launcher (`~` or the top-screen button) and run:
+```text
+adv_cook
+```
 
-| Главное меню выбора действий | Выбор количества при переработке | Результат готовки и начисление опыта |
+### Recommended Hotkey
+Bind the menu to `Alt+C` in Adventure Mode by running this once in the DFHack console:
+```text
+keybinding add Alt-C@dungeonmode "adv_cook"
+```
+
+### CLI Commands
+```text
+adv_cook [-h | help]
+adv_cook <auto|lavish|fine|easy|single> [<count>|all]
+adv_cook render [<count>|all]
+adv_cook fish [<count>|all]
+adv_cook list
+```
+
+**Examples:**
+- `adv_cook auto 3` — Cook 3 highest-tier meals allowed by your *Cook* skill and available ingredients.
+- `adv_cook lavish all` — Cook as many 4-ingredient Lavish Meals as possible.
+- `adv_cook render all` — Render all available raw fat into tallow.
+- `adv_cook fish all` — Clean all available raw fish.
+- `adv_cook list` — Print all ready-to-cook ingredients in your inventory and at your feet.
+
+## Notes & Limitations
+
+- **Ingredient Scan Range:** The script scans items inside your inventory, worn containers, and directly on the tile beneath your feet.
+- **Safety Filters:** Rotten (`rotten`), forbidden (`forbid`), in-use (`in_job`), and artifact items are automatically ignored.
+- **Edible Body Parts:** Any edible meat or organ (`CORPSEPIECE` with `EDIBLE_RAW` or `EDIBLE_COOKED`) is treated as a valid meat ingredient—keep an eye on your inventory if you carry butchered parts of sentient creatures!
+
+## Screenshots
+
+| Main Action Menu | Batch Quantity Selection | Cooking Result & XP Gain |
 | :---: | :---: | :---: |
-| ![Главное меню](images/menu.jpg) | ![Вытопка жира](images/render.jpg) | ![Результат готовки](images/result.jpg) |
+| ![Main Menu](images/menu.jpg) | ![Render Fat](images/render.jpg) | ![Cooking Result](images/result.jpg) |
+
+## Feedback
+
+Found a bug or have a balance suggestion? Feel free to open an [Issue](https://github.com) on GitHub.
